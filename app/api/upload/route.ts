@@ -6,7 +6,7 @@ import { extractText } from 'unpdf'
 
 
 export async function POST(req: NextRequest) {
-    const session = getServerSession(authOptions)
+    const session = await getServerSession(authOptions)
     if (!session) {
         return NextResponse.json(
             { error: 'You must be logged in' },
